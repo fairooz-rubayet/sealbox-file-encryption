@@ -1,6 +1,6 @@
 # SealBox
 
-[![CI](https://github.com/jayemabu-spec/sealbox-file-encryption/actions/workflows/ci.yml/badge.svg)](https://github.com/jayemabu-spec/sealbox-file-encryption/actions/workflows/ci.yml)
+[![CI](https://github.com/fairooz-rubayet/sealbox-file-encryption/actions/workflows/ci.yml/badge.svg)](https://github.com/fairooz-rubayet/sealbox-file-encryption/actions/workflows/ci.yml)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
@@ -13,7 +13,7 @@ corruption are indistinguishable by design.
 ## Quick start
 
 ```bash
-git clone https://github.com/jayemabu-spec/sealbox-file-encryption.git
+git clone https://github.com/fairooz-rubayet/sealbox-file-encryption.git
 cd sealbox-file-encryption
 pip install -e ".[test]"
 
