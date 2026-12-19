@@ -4,7 +4,7 @@
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-**Authenticated file encryption with a password** — PBKDF2-HMAC-SHA256 key
+**Authenticated file encryption with a password**, PBKDF2-HMAC-SHA256 key
 derivation and AES-256-GCM, in a small versioned binary format whose header
 is bound as associated data so *any* tampering (header, salt, nonce,
 iterations or ciphertext) fails authentication. Wrong passwords and
@@ -86,7 +86,7 @@ pytest
 
 **15 tests** cover: round-trips (empty, small, 100 KiB binary, randomized
 salt/nonce), header layout parsing, wrong-password rejection, and tamper
-rejection for ciphertext, nonce, and iteration count — plus CLI
+rejection for ciphertext, nonce, and iteration count, plus CLI
 encrypt/decrypt via environment password and exit codes.
 
 ## Limitations and future work
