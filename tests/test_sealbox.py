@@ -105,6 +105,38 @@ class TestFilesAndCli:
                      "--password-env", "SEALBOX_PASSWORD"]) == 0
         assert dec.read_text(encoding="utf-8") == "attack at dawn\n"
 
+    def test_cli_refuses_empty_env_password(self, tmp_path, monkeypatch):
+        monkeypatch.setenv("SEALBOX_PASSWORD", "")
+        src = tmp_path / "note.txt"
+        src.write_text("x", encoding="utf-8")
+        assert main(["encrypt", str(src), "--out", str(tmp_path / "n.sbox"),
+                     "--password-env", "SEALBOX_PASSWORD",
+                     "--iterations", "50000"]) == 2
+        assert not (tmp_path / "n.sbox").exists()
+
+    def test_cli_refuses_empty_password_arg(self, tmp_path):
+        src = tmp_path / "note.txt"
+        src.write_text("x", encoding="utf-8")
+        assert main(["encrypt", str(src), "--out", str(tmp_path / "n.sbox"),
+                     "--password", "", "--iterations", "50000"]) == 2
+
+    def test_cli_refuses_inplace_encrypt_and_decrypt(self, tmp_path, monkeypatch):
+        monkeypatch.setenv("SEALBOX_PASSWORD", PW)
+        src = tmp_path / "note.txt"
+        src.write_text("keep me", encoding="utf-8")
+        assert main(["encrypt", str(src), "--out", str(src),
+                     "--password-env", "SEALBOX_PASSWORD",
+                     "--iterations", "50000"]) == 2
+        assert src.read_text(encoding="utf-8") == "keep me"
+        enc = tmp_path / "note.sbox"
+        assert main(["encrypt", str(src), "--out", str(enc),
+                     "--password-env", "SEALBOX_PASSWORD",
+                     "--iterations", "50000"]) == 0
+        before = enc.read_bytes()
+        assert main(["decrypt", str(enc), "--out", str(enc),
+                     "--password-env", "SEALBOX_PASSWORD"]) == 2
+        assert enc.read_bytes() == before
+
     def test_cli_wrong_password_exit_code(self, tmp_path, monkeypatch):
         monkeypatch.setenv("SEALBOX_PASSWORD", PW)
         src = tmp_path / "s.bin"

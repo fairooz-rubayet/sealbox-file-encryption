@@ -22,21 +22,36 @@ from .core import DEFAULT_ITERATIONS, decrypt_bytes, decrypt_file, encrypt_bytes
 
 
 def _password(args) -> Optional[str]:
+    value = None
     if getattr(args, "password_env", None):
         value = os.environ.get(args.password_env)
         if value is None:
             print("error: environment variable %s is not set" % args.password_env,
                   file=sys.stderr)
             return None
-        return value
-    if getattr(args, "password", None):
+    elif getattr(args, "password", None) is not None:
         print("warning: --password exposes the secret via shell history; "
               "prefer --password-env or the prompt", file=sys.stderr)
-        return args.password
-    return getpass.getpass("password: ")
+        value = args.password
+    else:
+        value = getpass.getpass("password: ")
+    if value == "":
+        # Refuse to encrypt under an empty password (the library API stays
+        # permissive for tests; the CLI must not silently accept one).
+        print("error: empty password refused", file=sys.stderr)
+        return None
+    return value
+
+
+def _same_path(a, b) -> bool:
+    return Path(a).resolve() == Path(b).resolve()
 
 
 def _cmd_encrypt(args) -> int:
+    if _same_path(args.input, args.out):
+        print("error: refusing in-place encrypt (input and output are the "
+              "same file); choose a separate --out path", file=sys.stderr)
+        return 2
     password = _password(args)
     if password is None:
         return 2
@@ -51,6 +66,10 @@ def _cmd_encrypt(args) -> int:
 
 
 def _cmd_decrypt(args) -> int:
+    if _same_path(args.input, args.out):
+        print("error: refusing in-place decrypt (input and output are the "
+              "same file); choose a separate --out path", file=sys.stderr)
+        return 2
     password = _password(args)
     if password is None:
         return 2
