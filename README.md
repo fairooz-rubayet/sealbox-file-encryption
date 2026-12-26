@@ -84,10 +84,11 @@ pip install -e ".[test]"
 pytest
 ```
 
-**15 tests** cover: round-trips (empty, small, 100 KiB binary, randomized
+**18 tests** cover: round-trips (empty, small, 100 KiB binary, randomized
 salt/nonce), header layout parsing, wrong-password rejection, and tamper
 rejection for ciphertext, nonce, and iteration count, plus CLI
-encrypt/decrypt via environment password and exit codes.
+encrypt/decrypt via environment password, exit codes, empty-password
+refusal, and in-place input/output refusal.
 
 ## Limitations and future work
 
